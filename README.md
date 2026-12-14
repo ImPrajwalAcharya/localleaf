@@ -8,7 +8,8 @@
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.14+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-2EB85C)](#installation)
+[![Build & Release Windows](https://github.com/ImPrajwalAcharya/localleaf/actions/workflows/release-windows.yml/badge.svg)](https://github.com/ImPrajwalAcharya/localleaf/actions/workflows/release-windows.yml)
+[![Latest Release](https://img.shields.io/github/v/release/ImPrajwalAcharya/localleaf?color=2EB85C)](https://github.com/ImPrajwalAcharya/localleaf/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [Features](#-features) •
@@ -74,16 +75,20 @@ Writing papers, theses, and resumes in LaTeX shouldn't require paying for cloud 
 ## 📦 Installation
 
 ### Option 1 — Download Prebuilt Release (Recommended for Windows)
-1. Go to the [**Releases**](../../releases) page.
+1. Go to the [**Releases**](https://github.com/ImPrajwalAcharya/localleaf/releases) page.
 2. Download either:
    - **`LocalLeaf-Setup-<version>.exe`** — Windows installer (Start Menu & optional Desktop shortcut), or
    - **`LocalLeaf-<version>-Windows-x64-Portable.zip`** — unzip and run `localleaf.exe` directly.
+3. *(Optional)* Verify the download integrity using the attached `SHA256SUMS.txt` file.
+
+> **Code Signing:** Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).  
+> If you download an unsigned pre-release build and Windows SmartScreen shows a warning, click **More info → Run anyway** (or verify the SHA-256 checksum against the release page).
 
 ### Option 2 — Build from Source (Windows / macOS / Linux)
 **Prerequisites:** [Flutter SDK](https://docs.flutter.dev/get-started/install) `3.50+` (Dart `3.14+`)
 
 ```bash
-git clone https://github.com/<your-username>/localleaf.git
+git clone https://github.com/ImPrajwalAcharya/localleaf.git
 cd localleaf
 flutter pub get
 flutter run -d windows   # or -d macos / -d linux
@@ -194,6 +199,12 @@ Contributions, bug reports, and feature suggestions are welcome!
 2. Create a feature branch (`git checkout -b feat/my-feature`)
 3. Run `flutter analyze` and `flutter test`
 4. Open a Pull Request
+
+---
+
+## 🔒 Privacy Policy
+
+LocalLeaf is an **offline-first** desktop application. It **does not collect, store, or transmit** any personal data, analytics, crash reports, or telemetry. Your `.tex` files, PDFs, and Git history stay strictly on your local computer. Network requests are only made when you explicitly trigger the optional **Download & Install Tectonic** button (GitHub Releases API) or when Tectonic fetches LaTeX packages on demand.
 
 ---
 

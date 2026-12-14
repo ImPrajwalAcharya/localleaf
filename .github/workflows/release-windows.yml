@@ -74,6 +74,15 @@ jobs:
           $ver = "${{ steps.version.outputs.value }}"
           & $iscc "/DMyAppVersion=$ver" "windows\installer\localleaf_setup.iss"
 
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist\LocalLeaf-*.zip, dist\LocalLeaf-Setup-*.exe |
+            ForEach-Object {
+              $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+              "$hash  $($_.Name)"
+            } | Set-Content -Path dist\SHA256SUMS.txt -Encoding utf8
+
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -81,6 +90,7 @@ jobs:
           path: |
             dist\LocalLeaf-*.zip
             dist\LocalLeaf-Setup-*.exe
+            dist\SHA256SUMS.txt
           if-no-files-found: error
 
       - name: Publish GitHub Release (on tag push)
@@ -88,6 +98,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          body: |
+            ### Windows Downloads
+            - **Installer:** `LocalLeaf-Setup-${{ steps.version.outputs.value }}.exe`
+            - **Portable:** `LocalLeaf-${{ steps.version.outputs.value }}-Windows-x64-Portable.zip`
+            - **Checksums:** `SHA256SUMS.txt`
+
+            > Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
           files: |
             dist\LocalLeaf-*.zip
             dist\LocalLeaf-Setup-*.exe
+            dist\SHA256SUMS.txt
